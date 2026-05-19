@@ -1,0 +1,21 @@
+{
+  "name": "qa-performance-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professional performance testing project using K6",
+  "scripts": {
+    "test:load": "node scripts/perf-runner.mjs load",
+    "test:stress": "node scripts/perf-runner.mjs stress",
+    "test:spike": "node scripts/perf-runner.mjs spike",
+    "test:soak": "node scripts/perf-runner.mjs soak",
+    "test:all": "npm run test:load && npm run test:stress && npm run test:spike && npm run test:soak"
+  },
+  "keywords": [
+    "qa",
+    "performance",
+    "k6",
+    "quality-engineering"
+  ],
+  "author": "",
+  "license": "MIT"
+}

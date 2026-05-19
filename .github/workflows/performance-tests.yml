@@ -1,0 +1,58 @@
+name: Performance Tests
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run load test
+        run: npm run test:load
+
+      - name: Upload load artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-load-results
+          path: results/load/**
+          if-no-files-found: warn
+
+  spike-test:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run spike test
+        run: npm run test:spike
+
+      - name: Upload spike artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-spike-results
+          path: results/spike/**
+          if-no-files-found: warn
